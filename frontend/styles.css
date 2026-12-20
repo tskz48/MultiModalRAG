@@ -1,0 +1,171 @@
+body, .gradio-container {
+    --page: #f6f7fb;
+    --surface: #fff;
+    --ink: #1c2038;
+    --muted: #60687e;
+    --edge: #e0e3ee;
+    --accent: #5346d5;
+    --tint: #f5f4ff;
+    background: var(--page) !important;
+    color: var(--ink);
+}
+
+body.dark, .dark .gradio-container {
+    --page: #141521;
+    --surface: #1d1f2e;
+    --ink: #f2f3ff;
+    --muted: #b4bbd1;
+    --edge: #363951;
+    --accent: #aca4ff;
+    --tint: #292842;
+}
+
+gradio-app {background: var(--page) !important;}
+.gradio-container {
+    width: 100% !important;
+    flex: none !important;
+    max-width: 1140px !important;
+    margin: 0 auto;
+    padding: 0 28px 24px !important;
+}
+.gradio-container .main {padding: 0 !important;}
+.gradio-container .html-container {padding: 0 !important;}
+
+.masthead, .masthead h1, .model, #source-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.masthead {
+    justify-content: space-between;
+    border-bottom: 1px solid var(--edge);
+    padding: 26px 0;
+}
+
+.masthead h1, #workspace h2, #workspace h3 {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -.03em;
+}
+
+.masthead h1 {font-size: 22px; white-space: nowrap;}
+.model {color: var(--muted); font-size: 14px; gap: 8px;}
+.model code {font-family: var(--font-mono); font-size: 13px; white-space: nowrap;}
+
+#workspace {margin-top: 24px; gap: 24px;}
+#sources, #reader {
+    border-radius: 20px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    padding: 26px;
+    box-shadow: 0 4px 10px #1f295007, 0 1px 3px #1f295003;
+    gap: 16px;
+}
+
+#sources > *, #reader > #composer {flex: none;}
+#source-heading {min-height: 34px;}
+#source-heading h2 {font-size: 20px;}
+#workspace p, .footnote {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+#files {
+    background: var(--page);
+    border: 1px dashed #abadcc;
+    border-radius: 12px;
+    box-shadow: none;
+}
+#files:hover {border-color: var(--accent);}
+#files:has(table) {border: 1px solid var(--edge); padding-top: 26px;}
+#files .wrap {border: 0;}
+#files .icon {color: var(--accent);}
+#files button {font-size: 14px;}
+#workspace .formats {font-size: 13px;}
+#example {border-top: 1px solid var(--edge); padding-top: 20px; gap: 14px; margin-top: auto;}
+#example h3, .answer h3 {font-size: 16px; margin-bottom: 4px;}
+
+#sample, #ask, #reset {
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    background: var(--tint);
+    color: var(--accent);
+    box-shadow: none;
+    border: 0;
+    padding: 12px;
+}
+#sample:hover {filter: brightness(.96);}
+#reset {background: transparent; font-size: 14px; padding: 6px;}
+#reset:hover {text-decoration: underline;}
+
+#reader {min-height: 520px;}
+#result {flex: 1 0 auto; overflow-wrap: anywhere;}
+.welcome {
+    min-height: 385px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+.welcome svg {width: 220px; margin-bottom: 6px;}
+#reader h2 {font-size: 28px; line-height: 1.25;}
+#reader p {font-size: 16px;}
+.welcome p {max-width: 370px;}
+
+#composer {
+    padding: 7px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid #abadcc;
+    border-radius: 16px;
+    gap: 4px;
+}
+#composer:focus-within {border-color: var(--accent); box-shadow: 0 0 0 3px var(--tint);}
+#composer #question, #composer textarea {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--ink);
+}
+#composer textarea::placeholder {color: var(--muted);}
+#ask {background: #5346d5; color: white; min-height: 44px; white-space: nowrap;}
+#ask:hover {background: #4135bd;}
+.footnote {text-align: center; font-size: 13px; margin-top: 8px;}
+
+.answer {padding: 8px 4px 22px;}
+#reader .answer > p {white-space: pre-wrap; margin: 16px 0 30px; color: var(--ink);}
+.answer details {border-bottom: 1px solid var(--edge);}
+.answer summary {padding: 14px 0; cursor: pointer; color: var(--ink); font-size: 15px;}
+.answer summary span {color: var(--accent); font-weight: 600; margin: 0 6px;}
+.answer img {max-width: 100%; max-height: 520px; margin: 0 auto 12px; object-fit: contain;}
+#reader .answer details p {font-size: 14px; margin: 0 0 14px;}
+
+@media (max-width: 740px) {
+    .gradio-container {padding: 0 14px 24px !important;}
+    .masthead {padding: 16px 0;}
+    .masthead h1 {font-size: 18px; gap: 8px;}
+    .masthead h1 svg {width: 28px;}
+    .model svg, .model span {display: none;}
+    .model code {font-size: 11px;}
+    #workspace {gap: 16px; margin-top: 4px;}
+    #sources, #reader {min-width: 100% !important; padding: 16px; gap: 12px;}
+    #files .upload-container {height: 134px !important;}
+    #example {gap: 10px; padding-top: 12px;}
+    #reader {min-height: 300px;}
+    .welcome {min-height: 180px; gap: 5px;}
+    .welcome svg {width: 125px; height: 80px;}
+    #reader h2 {font-size: 22px;}
+    #reader .welcome p {font-size: 14px;}
+    #ask {min-width: 68px !important; padding: 10px 8px;}
+}
+@media (max-width: 355px) {
+    .model {display: none;}
+}
